@@ -1,0 +1,57 @@
+# OW Hero Picker
+
+A tiny Overwatch hero randomizer that floats on your desktop.
+Roll one hero for yourself, or a whole five-stack.
+
+## Download
+
+**[Latest release →](https://github.com/Ayay6/ow_hero_picker/releases/latest)**
+Windows 10 / 11, 64-bit. Run `OW.Hero.Picker_x.y.z_x64-setup.exe`; it adds a shortcut to your desktop.
+
+The installer isn't code-signed, so Windows may say *"Windows protected your PC"*.
+Click **More info → Run anyway**. It only asks the first time.
+
+## Use
+
+| Action | Does |
+| --- | --- |
+| Click the OW emblem | Roll |
+| Button left of the emblem | Switch solo ⇄ team |
+| ✕ right of the emblem | Quit |
+| Drag any empty spot | Move the widget |
+
+**Solo:** the three role icons under the portrait choose which roles you can get.
+
+**Team (1 tank, 2 damage, 2 support):**
+
+| Action | Does |
+| --- | --- |
+| Click a slot | Turn that slot on/off |
+| Right-click a portrait | Reroll just that hero |
+| Double-click a portrait | Lock / unlock that hero |
+
+No hero is picked twice in one team. Your mode, slots and last roll are kept between launches.
+
+## Build
+
+```bash
+npm install
+npm run dev          # browser preview at http://localhost:1421
+npm test
+npm run tauri dev    # the real transparent, always-on-top window
+npm run tauri build  # installer in src-tauri/target/release/bundle/nsis/
+```
+
+`tauri dev` / `tauri build` need [Rust](https://rustup.rs) and, on Windows,
+Visual Studio Build Tools with "Desktop development with C++".
+
+## Hero data
+
+The hero list comes from the [OverFast API](https://overfast-api.tekrop.fr/docs) (unofficial, MIT).
+A snapshot ships with the app, and it refreshes in the background at most once a day.
+`npm run sync:data` updates the bundled snapshot in `src/data/`.
+
+Portraits load from Blizzard's CDN and are not redistributed here.
+
+Overwatch, the Overwatch logo and its hero art are trademarks/copyright of Blizzard Entertainment.
+This is an unofficial fan tool, not affiliated with or endorsed by Blizzard.

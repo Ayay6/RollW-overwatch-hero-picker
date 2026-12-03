@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-shadow-name {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Browser preview only: a stand-in desktop so the transparent widget is visible. */
+.web-desktop {
+  min-height: 100vh;
+  padding: 48px;
+  background: radial-gradient(circle at 30% 20%, #3c4a5e, #1b2028 70%);
+}
