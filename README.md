@@ -1,7 +1,7 @@
 # OW Hero Picker
 
 A tiny Overwatch hero randomizer that floats on your desktop.
-Roll one hero for yourself, or a whole five-stack.
+Roll one hero for yourself, a 5v5 team, or a 6v6 team.
 
 ![OW Hero Picker rolling a five-stack](docs/roll.gif)
 
@@ -18,21 +18,22 @@ Click **More info → Run anyway**. It only asks the first time.
 | Action | Does |
 | --- | --- |
 | Click the OW emblem | Roll |
-| Button left of the emblem | Switch solo ⇄ team |
+| Button left of the emblem | Switch solo → 5v5 → 6v6 |
 | ✕ right of the emblem | Quit |
 | Drag any empty spot | Move the widget |
 
 **Solo:** the three role icons under the portrait choose which roles you can get.
 
-**Team (1 tank, 2 damage, 2 support):**
+**5v5 (1 tank, 2 damage, 2 support) and 6v6 (starts 2-2-2):**
 
 | Action | Does |
 | --- | --- |
 | Click a slot | Turn that slot on/off |
 | Right-click a portrait | Reroll just that hero |
 | Double-click a portrait | Lock / unlock that hero |
+| Click the role icon under a slot (6v6) | Change its role: Tank → Damage → Support → Flex (any hero) |
 
-No hero is picked twice in one team. Your mode, slots and last roll are kept between launches.
+No hero is picked twice in one team. 5v5 and 6v6 keep separate teams. Your mode, slots and last roll are kept between launches.
 
 ## Build
 
