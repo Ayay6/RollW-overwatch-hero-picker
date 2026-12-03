@@ -5,7 +5,7 @@ Roll one hero for yourself, or a whole five-stack.
 
 ## Download
 
-**[Latest release →](https://github.com/Ayay6/ow_hero_picker/releases/latest)**
+**[Latest release →](https://github.com/Ayay6/overwatch_hero_picker/releases/latest)**
 Windows 10 / 11, 64-bit. Run `OW.Hero.Picker_x.y.z_x64-setup.exe`; it adds a shortcut to your desktop.
 
 The installer isn't code-signed, so Windows may say *"Windows protected your PC"*.
