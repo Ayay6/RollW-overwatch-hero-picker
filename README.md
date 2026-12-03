@@ -3,6 +3,8 @@
 A tiny Overwatch hero randomizer that floats on your desktop.
 Roll one hero for yourself, or a whole five-stack.
 
+![OW Hero Picker rolling a five-stack](docs/roll.gif)
+
 ## Download
 
 **[Latest release →](https://github.com/Ayay6/overwatch_hero_picker/releases/latest)**
