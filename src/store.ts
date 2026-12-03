@@ -1,28 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import { initialRoster, preloadPortraits, refreshRoster, type HeroRoster } from "./core/heroSource";
 import { rerollSlot, rollSolo, rollTeam } from "./core/randomizer";
-import { defaultSlots } from "./core/roles";
-import type { Hero, Mode, Role, Slot, SoloPick } from "./core/types";
+import { defaultSixSlots, defaultSlots, SLOT_ROLE_CYCLE } from "./core/roles";
+import type { Hero, Mode, Role, Slot, SlotRole, SoloPick } from "./core/types";
 
 const PREFS_KEY = "owhp.widget.v1";
 
 interface Prefs {
   mode: Mode;
+  /** 5v5 slots (1-2-2). */
   slots: Slot[];
+  /** 6v6 slots: their own team, each role switchable. */
+  six: Slot[];
   solo: SoloPick;
 }
 
 const defaultSolo = (): SoloPick => ({ roles: ["tank", "damage", "support"], heroKey: null, locked: false });
 
 function loadPrefs(): Prefs {
-  const fallback: Prefs = { mode: "solo", slots: defaultSlots(), solo: defaultSolo() };
+  const fallback: Prefs = { mode: "solo", slots: defaultSlots(), six: defaultSixSlots(), solo: defaultSolo() };
   try {
     const raw = localStorage.getItem(PREFS_KEY);
     if (!raw) return fallback;
     const p = JSON.parse(raw) as Partial<Prefs>;
     return {
-      mode: p.mode === "team" ? "team" : "solo",
+      mode: p.mode === "team" || p.mode === "six" ? p.mode : "solo",
       slots: Array.isArray(p.slots) && p.slots.length === 5 ? p.slots : fallback.slots,
+      six: Array.isArray(p.six) && p.six.length === 6 && p.six.every((s) => SLOT_ROLE_CYCLE.includes(s?.role)) ? p.six : fallback.six,
       solo: p.solo && Array.isArray(p.solo.roles) ? p.solo : fallback.solo,
     };
   } catch {
@@ -34,7 +38,7 @@ export function useWidget() {
   const [prefs, setPrefs] = useState<Prefs>(loadPrefs);
   const [roster, setRoster] = useState<HeroRoster>(initialRoster);
   /** Bumped per slot whenever that slot should play its shuffle animation. */
-  const [rollIds, setRollIds] = useState<number[]>(() => [0, 0, 0, 0, 0]);
+  const [rollIds, setRollIds] = useState<number[]>(() => [0, 0, 0, 0, 0, 0]);
   const [soloRollId, setSoloRollId] = useState(0);
   const pool = useRef<Hero[]>(roster.heroes);
   pool.current = roster.heroes;
@@ -53,7 +57,10 @@ export function useWidget() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const setSlots = (fn: (s: Slot[]) => Slot[]) => setPrefs((p) => ({ ...p, slots: fn(p.slots) }));
+  // 5v5 and 6v6 keep separate teams; every team action works on the current one.
+  const teamKey = prefs.mode === "six" ? "six" : "slots";
+  const teamSlots = prefs[teamKey];
+  const setSlots = (fn: (s: Slot[]) => Slot[]) => setPrefs((p) => ({ ...p, [teamKey]: fn(p[teamKey]) }));
   const setSolo = (fn: (s: SoloPick) => SoloPick) => setPrefs((p) => ({ ...p, solo: fn(p.solo) }));
 
   // ---- team ----
@@ -62,16 +69,28 @@ export function useWidget() {
   const toggleLock = (i: number) => setSlots((s) => s.map((x, j) => (j === i && x.heroKey ? { ...x, locked: !x.locked } : x)));
 
   const rollTeamNow = (): boolean => {
-    const current = prefs.slots;
+    const current = teamSlots;
     if (!current.some((s) => s.active && !s.locked)) return false;
     setSlots(() => rollTeam(current, pool.current));
     setRollIds((ids) => ids.map((id, i) => (current[i].active && !current[i].locked ? id + 1 : id)));
     return true;
   };
 
+  /** 6v6: switch a slot's role Tank → Damage → Support → Flex. A hero who no longer fits is cleared. */
+  const cycleRole = (i: number) =>
+    setSlots((s) =>
+      s.map((x, j) => {
+        if (j !== i) return x;
+        const role: SlotRole = SLOT_ROLE_CYCLE[(SLOT_ROLE_CYCLE.indexOf(x.role) + 1) % SLOT_ROLE_CYCLE.length];
+        const heroRole = x.heroKey ? pool.current.find((h) => h.key === x.heroKey)?.role : undefined;
+        const fits = role === "flex" || heroRole === role;
+        return fits ? { ...x, role } : { ...x, role, heroKey: null, locked: false };
+      }),
+    );
+
   const reroll = (i: number): boolean => {
-    const next = rerollSlot(prefs.slots, i, pool.current);
-    if (next === prefs.slots) return false;
+    const next = rerollSlot(teamSlots, i, pool.current);
+    if (next === teamSlots) return false;
     setSlots(() => next);
     setRollIds((ids) => ids.map((id, j) => (j === i ? id + 1 : id)));
     return true;
@@ -96,13 +115,14 @@ export function useWidget() {
   return {
     mode: prefs.mode,
     setMode: (mode: Mode) => setPrefs((p) => ({ ...p, mode })),
-    slots: prefs.slots,
+    slots: teamSlots,
     solo: prefs.solo,
     roster,
     rollIds,
     soloRollId,
     toggleSlot,
     toggleLock,
+    cycleRole,
     reroll,
     toggleSoloRole,
     toggleSoloLock,
