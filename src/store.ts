@@ -28,11 +28,13 @@ function loadPrefs(): Prefs {
     if (!raw) return fallback;
     const p = JSON.parse(raw) as Partial<Prefs>;
     return {
-      plate: p.plate === "light" ? "light" : "dark",
-      mode: p.mode === "team" || p.mode === "six" ? p.mode : "solo",
-      lastTeam: p.lastTeam === "six" || (p.lastTeam === undefined && p.mode === "six") ? "six" : "team",
+      // Every launch starts fresh: black plate, solo, and the team button opens 5v5.
+      plate: "dark",
+      mode: "solo",
+      lastTeam: "team",
       slots: Array.isArray(p.slots) && p.slots.length === 5 ? p.slots : fallback.slots,
-      six: Array.isArray(p.six) && p.six.length === 6 && p.six.every((s) => SLOT_ROLE_CYCLE.includes(s?.role)) ? p.six : fallback.six,
+      // 6v6 always starts as 2 tank, 2 damage, 2 support.
+      six: fallback.six,
       solo: p.solo && Array.isArray(p.solo.roles) ? p.solo : fallback.solo,
     };
   } catch {

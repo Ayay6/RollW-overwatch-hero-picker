@@ -38,7 +38,7 @@ Click **More info → Run anyway**. It only asks the first time.
 | Double-click a portrait | Lock / unlock that hero |
 | Click the role icon under a slot (6v6) | Change its role: Tank → Damage → Support → Flex (any hero) |
 
-No hero is picked twice in one team. 5v5 and 6v6 keep separate teams. Your mode, slots, colour and last roll are kept between launches.
+No hero is picked twice in one team. 5v5 and 6v6 keep separate teams. Every launch starts in solo with the black widget, and 6v6 starts as 2-2-2. Your 5v5 team and solo roles are kept.
 
 ## Build
 
