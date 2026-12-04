@@ -7,8 +7,9 @@ Roll one hero for yourself, a 5v5 team, or a 6v6 team.
 
 ## Download
 
-**[Latest release →](https://github.com/Ayay6/overwatch_hero_picker/releases/latest)**
-Windows 10 / 11, 64-bit. Run `OW.Hero.Picker_x.y.z_x64-setup.exe`; it adds a shortcut to your desktop.
+**[⬇ Download OW Hero Picker (Windows installer)](https://github.com/Ayay6/overwatch_hero_picker/releases/latest/download/OW-Hero-Picker-setup.exe)** · [all releases](https://github.com/Ayay6/overwatch_hero_picker/releases)
+
+Windows 10 / 11, 64-bit. Run `OW-Hero-Picker-setup.exe`; it adds a shortcut to your desktop.
 
 The installer isn't code-signed, so Windows may say *"Windows protected your PC"*.
 Click **More info → Run anyway**. It only asks the first time.
@@ -17,9 +18,13 @@ Click **More info → Run anyway**. It only asks the first time.
 
 | Action | Does |
 | --- | --- |
-| Click the OW emblem | Roll |
-| Button left of the emblem | Switch solo → 5v5 → 6v6 |
-| ✕ right of the emblem | Quit |
+| Click the OW logo | Roll |
+| Team button left of the OW logo (solo) | Switch to a team (5v5 or 6v6, whichever you used last) |
+| Person button left of the OW logo (team) | Back to solo |
+| 5v5 / 6v6 toggle (team) | Switch team size |
+| ✕ in the top-right corner | Quit |
+| ☀ / ☾ in the bottom-right corner | Switch between a black and a white widget |
+| ? in the top-left corner (hover) | Show every mouse action for the current mode |
 | Drag any empty spot | Move the widget |
 
 **Solo:** the three role icons under the portrait choose which roles you can get.
@@ -33,7 +38,7 @@ Click **More info → Run anyway**. It only asks the first time.
 | Double-click a portrait | Lock / unlock that hero |
 | Click the role icon under a slot (6v6) | Change its role: Tank → Damage → Support → Flex (any hero) |
 
-No hero is picked twice in one team. 5v5 and 6v6 keep separate teams. Your mode, slots and last roll are kept between launches.
+No hero is picked twice in one team. 5v5 and 6v6 keep separate teams. Your mode, slots, colour and last roll are kept between launches.
 
 ## Build
 

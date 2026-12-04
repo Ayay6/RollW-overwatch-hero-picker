@@ -18,13 +18,15 @@ interface Props {
   onReroll: () => boolean;
   onToggleLock: () => void;
   onHover: (hovering: boolean) => void;
+  /** The plate is white: dim icons go dark instead of light. */
+  light?: boolean;
   /** 6v6: clicking the role icon switches this slot's role. */
   onCycleRole?: () => void;
   /** 6v6 fits six tiles in the same width: slightly smaller tiles. */
   compact?: boolean;
 }
 
-export function HeroSlot({ index, slot, hero, rolePool, rollId, onToggle, onReroll, onToggleLock, onHover, onCycleRole, compact = false }: Props) {
+export function HeroSlot({ index, slot, hero, rolePool, rollId, onToggle, onReroll, onToggleLock, onHover, light = false, onCycleRole, compact = false }: Props) {
   const color = SLOT_META[slot.role].color;
   const shuffleHero = useShuffle(rollId, rolePool, 360 + index * 45);
   const [scope, animate] = useAnimate();
@@ -121,10 +123,10 @@ export function HeroSlot({ index, slot, hero, rolePool, rollId, onToggle, onRero
             whileHover={{ scale: 1.25 }}
             whileTap={{ scale: 0.85 }}
           >
-            <RoleIcon role={slot.role} size={13} color={slot.active ? color : "rgba(190,195,205,0.6)"} />
+            <RoleIcon role={slot.role} size={13} color={slot.active ? color : light ? "rgba(60,65,75,0.4)" : "rgba(190,195,205,0.6)"} />
           </motion.button>
         ) : (
-          <RoleIcon role={slot.role} size={13} color={slot.active ? color : "rgba(190,195,205,0.6)"} />
+          <RoleIcon role={slot.role} size={13} color={slot.active ? color : light ? "rgba(60,65,75,0.4)" : "rgba(190,195,205,0.6)"} />
         )}
       </motion.div>
     </motion.div>

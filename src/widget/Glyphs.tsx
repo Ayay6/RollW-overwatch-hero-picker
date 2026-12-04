@@ -71,3 +71,22 @@ export function TeamGlyph({ size = 11 }: { size?: number }) {
     </svg>
   );
 }
+
+/** Light theme is on: a sun. */
+export function SunGlyph({ size = 10 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+      <circle cx="6" cy="6" r="2.2" fill="currentColor" stroke="none" />
+      <path d="M6 .9v1.3M6 9.8v1.3M.9 6h1.3M9.8 6h1.3M2.4 2.4l.9.9M8.7 8.7l.9.9M2.4 9.6l.9-.9M8.7 3.3l.9-.9" />
+    </svg>
+  );
+}
+
+/** Dark theme is on: a crescent moon. */
+export function MoonGlyph({ size = 10 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 12 12" fill="currentColor">
+      <path d="M10.6 7.6A4.9 4.9 0 1 1 4.4 1.4a3.9 3.9 0 0 0 6.2 6.2Z" />
+    </svg>
+  );
+}

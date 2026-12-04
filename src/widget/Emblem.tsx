@@ -16,8 +16,10 @@ const RING_SPIN_S = 0.55;
  * Default: an original mark (three-segment ring + core) whose ring spins.
  * With an image (the OW logo), the image spins whole.
  */
-export function Emblem({ onRoll, spinKey, image }: { onRoll: () => void; spinKey: number; image?: string | null }) {
-  const disc = { fill: "#15171c", stroke: "rgba(255,255,255,0.14)", shadow: "drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" };
+export function Emblem({ onRoll, spinKey, image, light = false }: { onRoll: () => void; spinKey: number; image?: string | null; light?: boolean }) {
+  const disc = light
+    ? { fill: "#ffffff", stroke: "rgba(0,0,0,0.1)", shadow: "drop-shadow-[0_2px_5px_rgba(0,0,0,0.18)]" }
+    : { fill: "#15171c", stroke: "rgba(255,255,255,0.14)", shadow: "drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" };
   const [ring, animateRing] = useAnimate();
   const rotation = useRef(0);
   const press = useRef<{ x: number; y: number; dragged: boolean } | null>(null);

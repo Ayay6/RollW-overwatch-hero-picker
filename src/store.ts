@@ -7,7 +7,11 @@ import type { Hero, Mode, Role, Slot, SlotRole, SoloPick } from "./core/types";
 const PREFS_KEY = "owhp.widget.v1";
 
 interface Prefs {
+  /** The widget's plate: solid black or solid white. */
+  plate: "dark" | "light";
   mode: Mode;
+  /** The team size the team button goes back to: 5v5 ("team") or 6v6 ("six"). */
+  lastTeam: "team" | "six";
   /** 5v5 slots (1-2-2). */
   slots: Slot[];
   /** 6v6 slots: their own team, each role switchable. */
@@ -18,13 +22,15 @@ interface Prefs {
 const defaultSolo = (): SoloPick => ({ roles: ["tank", "damage", "support"], heroKey: null, locked: false });
 
 function loadPrefs(): Prefs {
-  const fallback: Prefs = { mode: "solo", slots: defaultSlots(), six: defaultSixSlots(), solo: defaultSolo() };
+  const fallback: Prefs = { plate: "dark", mode: "solo", lastTeam: "team", slots: defaultSlots(), six: defaultSixSlots(), solo: defaultSolo() };
   try {
     const raw = localStorage.getItem(PREFS_KEY);
     if (!raw) return fallback;
     const p = JSON.parse(raw) as Partial<Prefs>;
     return {
+      plate: p.plate === "light" ? "light" : "dark",
       mode: p.mode === "team" || p.mode === "six" ? p.mode : "solo",
+      lastTeam: p.lastTeam === "six" || (p.lastTeam === undefined && p.mode === "six") ? "six" : "team",
       slots: Array.isArray(p.slots) && p.slots.length === 5 ? p.slots : fallback.slots,
       six: Array.isArray(p.six) && p.six.length === 6 && p.six.every((s) => SLOT_ROLE_CYCLE.includes(s?.role)) ? p.six : fallback.six,
       solo: p.solo && Array.isArray(p.solo.roles) ? p.solo : fallback.solo,
@@ -72,7 +78,7 @@ export function useWidget() {
     const current = teamSlots;
     if (!current.some((s) => s.active && !s.locked)) return false;
     setSlots(() => rollTeam(current, pool.current));
-    setRollIds((ids) => ids.map((id, i) => (current[i].active && !current[i].locked ? id + 1 : id)));
+    setRollIds((ids) => ids.map((id, i) => (current[i]?.active && !current[i].locked ? id + 1 : id)));
     return true;
   };
 
@@ -113,8 +119,11 @@ export function useWidget() {
   };
 
   return {
+    plate: prefs.plate,
+    togglePlate: () => setPrefs((p) => ({ ...p, plate: p.plate === "light" ? "dark" : "light" })),
     mode: prefs.mode,
-    setMode: (mode: Mode) => setPrefs((p) => ({ ...p, mode })),
+    setMode: (mode: Mode) => setPrefs((p) => ({ ...p, mode, lastTeam: mode === "solo" ? p.lastTeam : mode })),
+    lastTeam: prefs.lastTeam,
     slots: teamSlots,
     solo: prefs.solo,
     roster,

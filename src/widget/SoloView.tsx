@@ -17,10 +17,12 @@ interface Props {
   onReroll: () => boolean;
   onToggleLock: () => void;
   onHover: (hovering: boolean) => void;
+  /** The plate is white: dim icons go dark instead of light. */
+  light?: boolean;
 }
 
 /** "Just me": one large portrait and three role pips (multi-select = flex). */
-export function SoloView({ solo, hero, heroes, rollId, onToggleRole, onReroll, onToggleLock, onHover }: Props) {
+export function SoloView({ solo, hero, heroes, rollId, onToggleRole, onReroll, onToggleLock, onHover, light = false }: Props) {
   const pool = useMemo(() => heroes.filter((h) => solo.roles.includes(h.role)), [heroes, solo.roles]);
   const shuffleHero = useShuffle(rollId, pool, 520);
   const [scope, animate] = useAnimate();
@@ -100,7 +102,7 @@ export function SoloView({ solo, hero, heroes, rollId, onToggleRole, onReroll, o
               transition={{ y: { type: "spring", stiffness: 520, damping: 28 }, default: { duration: 0.16 } }}
               onClick={() => onToggleRole(r)}
             >
-              <RoleIcon role={r} size={16} color={on ? c : "rgba(190,195,205,0.6)"} />
+              <RoleIcon role={r} size={16} color={on ? c : light ? "rgba(60,65,75,0.4)" : "rgba(190,195,205,0.6)"} />
             </motion.button>
           );
         })}
