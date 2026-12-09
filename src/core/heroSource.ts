@@ -28,9 +28,20 @@ export interface HeroRoster {
   error?: string;
 }
 
+/**
+ * The live list can lag a day or so behind a hero's launch, and a fresh copy
+ * of it would then drop a hero the bundled snapshot already has. Heroes are
+ * never taken out of the game, so keep any the snapshot has and the list lacks.
+ */
+export function withSnapshotHeroes(items: HeroListItem[], snapshot: HeroListItem[] = heroesResource.snapshot.data): HeroListItem[] {
+  const have = new Set(items.map((h) => h.key));
+  const missing = snapshot.filter((h) => !have.has(h.key));
+  return missing.length ? [...items, ...missing] : items;
+}
+
 /** Playable in regular modes only (skip Stadium-only entries). */
 function toRoster(s: Synced<HeroListItem[]>): HeroRoster {
-  const heroes = s.data
+  const heroes = withSnapshotHeroes(s.data)
     .filter((h) => h.gamemodes.length === 0 || h.gamemodes.includes("quickplay"))
     .map((h) => ({ key: h.key, name: h.name, role: h.role, portrait: h.portrait }));
   return { heroes, source: s.source, fetchedAt: s.syncedAt, error: s.error };

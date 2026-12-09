@@ -27,6 +27,7 @@ Had the older **OW Hero Picker** installed? It's the same app under its old name
 | ✕ in the top-right corner | Quit |
 | ☀ / ☾ in the bottom-right corner | Switch between a black and a white widget |
 | ? in the top-left corner (hover) | Show every mouse action for the current mode |
+| ↻ next to the ☀ / ☾ | Fetch the newest hero list now (new heroes show up without reinstalling) |
 | Drag any empty spot | Move the widget |
 
 **Solo:** the three role icons under the portrait choose which roles you can get.
@@ -58,7 +59,8 @@ Visual Studio Build Tools with "Desktop development with C++".
 ## Hero data
 
 The hero list comes from the [OverFast API](https://overfast-api.tekrop.fr/docs) (unofficial, MIT).
-A snapshot ships with the app, and it refreshes in the background at most once a day.
+A snapshot ships with the app, and it refreshes in the background at most once a day;
+the ↻ button refreshes it right away.
 `npm run sync:data` updates the bundled snapshot in `src/data/`.
 
 Portraits load from Blizzard's CDN and are not redistributed here.

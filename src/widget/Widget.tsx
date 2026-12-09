@@ -9,6 +9,7 @@ import { CloseGlyph, MoonGlyph, SunGlyph } from "./Glyphs";
 import { ModeSwitch } from "./ModeSwitch";
 import { closeApp } from "../platform";
 import { Help } from "./Help";
+import { Refresh } from "./Refresh";
 import { HeroSlot } from "./HeroSlot";
 import { SoloView } from "./SoloView";
 
@@ -31,7 +32,7 @@ export function Widget({ api }: { api: WidgetApi }) {
   const sideButton = light
     ? "grid size-[22px] shrink-0 place-items-center rounded-full bg-black/[0.07] text-[#2b2d31] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.14)] outline-none transition-colors hover:bg-black/[0.12]"
     : "grid size-[22px] shrink-0 place-items-center rounded-full bg-white/20 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28),0_1px_4px_rgba(0,0,0,0.35)] outline-none transition-colors hover:bg-white/30";
-  /** The small corner buttons (quit, theme). */
+  /** The small corner buttons (quit, theme, refresh). */
   const cornerButton = `grid size-4 place-items-center rounded-full outline-none transition-colors ${
     light ? "text-black/40 hover:bg-black/10 hover:text-black/80" : "text-white/50 hover:bg-white/15 hover:text-white"
   }`;
@@ -174,6 +175,9 @@ export function Widget({ api }: { api: WidgetApi }) {
       >
         <CloseGlyph size={7} />
       </motion.button>
+
+      {/* refresh the hero list: bottom-right, beside the theme toggle */}
+      <Refresh refreshing={api.refreshing} onRefresh={api.refreshHeroes} buttonClass={cornerButton} light={light} />
 
       {/* black / white plate: bottom-right corner */}
       <motion.button

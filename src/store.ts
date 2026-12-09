@@ -65,6 +65,18 @@ export function useWidget() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** The refresh button: fetch the hero list now, ignoring the once-a-day limit. */
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshHeroes = async (): Promise<{ before: number; roster: HeroRoster }> => {
+    const before = pool.current.length;
+    setRefreshing(true);
+    const r = await refreshRoster(true);
+    setRoster(r);
+    preloadPortraits(r.heroes);
+    setRefreshing(false);
+    return { before, roster: r };
+  };
+
   // 5v5 and 6v6 keep separate teams; every team action works on the current one.
   const teamKey = prefs.mode === "six" ? "six" : "slots";
   const teamSlots = prefs[teamKey];
@@ -129,6 +141,8 @@ export function useWidget() {
     slots: teamSlots,
     solo: prefs.solo,
     roster,
+    refreshing,
+    refreshHeroes,
     rollIds,
     soloRollId,
     toggleSlot,

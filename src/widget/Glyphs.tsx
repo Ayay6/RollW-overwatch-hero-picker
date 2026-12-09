@@ -48,6 +48,16 @@ export function CloseGlyph({ size = 10 }: { size?: number }) {
   );
 }
 
+/** A circular arrow: fetch the hero list again. */
+export function RefreshGlyph({ size = 10 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 6a4 4 0 1 1-1.2-2.85" />
+      <path d="M9.3 1.4v2.2H7.1" />
+    </svg>
+  );
+}
+
 /** One person: "just me". */
 export function SoloGlyph({ size = 11 }: { size?: number }) {
   return (

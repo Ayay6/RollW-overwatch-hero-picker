@@ -7,6 +7,7 @@ import stats from "../../data/stats_latest.json";
 import { backoffDelay, fetchJson, HttpError } from "./http";
 import { validateGamemodeList, validateHeroList, validateHeroStats, validateMapList, validateRoleList, type HeroListItem } from "./schema";
 import { readNow, refresh, type KV, type Resource } from "./sync";
+import { withSnapshotHeroes } from "../heroSource";
 
 // ---------- helpers ----------
 
@@ -177,5 +178,20 @@ describe("sync: live → cache → snapshot", () => {
     t += 500; // within ttlMs = 1000
     await refresh(res, { kv, now: () => t, fetchImpl });
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe("hero list merge", () => {
+  const h = (key: string) => ({ ...(heroes.items[0] as HeroListItem), key });
+  it("keeps a snapshot hero the live list is missing (the API lags a new hero's launch)", () => {
+    const merged = withSnapshotHeroes([h("ana"), h("tracer")], [h("ana"), h("tracer"), h("hudson")]);
+    expect(merged.map((x) => x.key)).toEqual(["ana", "tracer", "hudson"]);
+  });
+  it("adds nothing when the live list already has every hero", () => {
+    const live = [h("ana"), h("hudson")];
+    expect(withSnapshotHeroes(live, [h("hudson")])).toBe(live);
+  });
+  it("the bundled snapshot has Hudson", () => {
+    expect((heroes.items as HeroListItem[]).find((x) => x.key === "hudson")?.role).toBe("damage");
   });
 });
