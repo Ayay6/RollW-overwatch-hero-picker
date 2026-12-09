@@ -1,18 +1,20 @@
-# OW Hero Picker
+# RollW
 
 A tiny Overwatch hero randomizer that floats on your desktop.
 Roll one hero for yourself, a 5v5 team, or a 6v6 team.
 
-![OW Hero Picker rolling a five-stack](docs/roll.gif)
+![RollW rolling a five-stack](docs/roll.gif)
 
 ## Download
 
-**[⬇ Download OW Hero Picker (Windows installer)](https://github.com/Ayay6/overwatch_hero_picker/releases/latest/download/OW-Hero-Picker-setup.exe)** · [all releases](https://github.com/Ayay6/overwatch_hero_picker/releases)
+**[⬇ Download RollW (Windows installer)](https://github.com/Ayay6/RollW-overwatch-hero-picker/releases/latest/download/RollW-overwatch-hero-picker-app-setup.exe)** · [all releases](https://github.com/Ayay6/RollW-overwatch-hero-picker/releases)
 
-Windows 10 / 11, 64-bit. Run `OW-Hero-Picker-setup.exe`; it adds a shortcut to your desktop.
+Windows 10 / 11, 64-bit. Run `RollW-overwatch-hero-picker-app-setup.exe`; it adds a `RollW-overwatch-hero-picker-app` shortcut to your desktop.
 
 The installer isn't code-signed, so Windows may say *"Windows protected your PC"*.
 Click **More info → Run anyway**. It only asks the first time.
+
+Had the older **OW Hero Picker** installed? It's the same app under its old name: uninstall it from *Settings → Apps*.
 
 ## Use
 
